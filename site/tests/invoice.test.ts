@@ -6,6 +6,7 @@ import {
   intToIndianWords,
   lineAmount,
   nextInvoiceNumber,
+  parseInvoiceDoc,
   round2,
   type InvoiceMeta,
   type LineItem,
@@ -32,6 +33,27 @@ const item = (over: Partial<LineItem> = {}): LineItem => ({
   rate: 100,
   taxPct: 18,
   ...over,
+})
+
+describe('invoice document parsing', () => {
+  const party = { name: 'Synthetic business', gstin: '', address: '', email: '', phone: '' }
+  const doc = () => ({ from: party, to: party, items: [item()], meta: meta() })
+
+  it('round-trips a complete exported invoice', () => {
+    expect(parseInvoiceDoc(JSON.stringify(doc()))).toEqual(doc())
+  })
+
+  it.each([null, { items: [], meta: {} }, { ...doc(), items: {} }, { ...doc(), from: null },
+    { ...doc(), meta: { ...meta(), shipping: '2' } },
+    { ...doc(), items: [{ ...item(), qty: null }] },
+    { ...doc(), meta: { ...meta(), gstMode: 'other' } }])('rejects malformed document %j', (value) => {
+    expect(() => parseInvoiceDoc(JSON.stringify(value))).toThrow('Not a valid invoice JSON file.')
+  })
+
+  it('rejects numeric overflow parsed from valid JSON', () => {
+    const raw = JSON.stringify(doc()).replace('"rate":100', '"rate":1e999')
+    expect(() => parseInvoiceDoc(raw)).toThrow('Not a valid invoice JSON file.')
+  })
 })
 
 describe('round2', () => {
@@ -80,6 +102,28 @@ describe('computeTotals', () => {
     expect(t.taxable).toBe(900)
     expect(t.taxTotal).toBe(90)
     expect(t.grandTotal).toBe(990)
+  })
+
+  it('reconciles a one-cent discount across two five-cent lines', () => {
+    const t = computeTotals([item({ rate: 0.05 }), item({ rate: 0.05 })], meta({ discountPct: 10, gstMode: 'none' }))
+    expect(t.subtotal).toBe(0.10)
+    expect(t.discount).toBe(0.01)
+    expect(t.taxable).toBe(0.09)
+    expect(t.grandTotal).toBe(0.09)
+  })
+
+  it('allocates residual cents deterministically across mixed tax rates', () => {
+    const t = computeTotals(
+      [item({ rate: 0.05, taxPct: 10 }), item({ rate: 0.05, taxPct: 20 })],
+      meta({ discountPct: 10, gstMode: 'inter', shipping: 0.03 }),
+    )
+    expect(t.taxBreakup).toEqual([
+      { pct: 10, taxable: 0.05, tax: 0.01 },
+      { pct: 20, taxable: 0.04, tax: 0.01 },
+    ])
+    expect(round2(t.taxBreakup.reduce((sum, group) => sum + group.taxable, 0))).toBe(t.taxable)
+    expect(t.taxable).toBe(round2(t.subtotal - t.discount))
+    expect(t.grandTotal).toBe(0.14)
   })
 
   it('adds shipping to grand total', () => {

@@ -1,6 +1,7 @@
-import { useCallback, useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useRef } from 'react'
 import { downloadBlob, onDropZone, printToPdf, readAsDataURL } from '@chirag127/oz-file'
 import { Plus, X } from 'lucide-react'
+import { Alert, AlertDescription } from '@chirag127/oriz-shell/ui/alert'
 import { Badge } from '@chirag127/oriz-shell/ui/badge'
 import { Button } from '@chirag127/oriz-shell/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card'
@@ -16,6 +17,8 @@ import {
   formatMoney,
   lineAmount,
   nextInvoiceNumber,
+  parseInvoiceDoc,
+  type InvoiceDoc,
   type InvoiceMeta,
   type LineItem,
   type Party,
@@ -30,14 +33,7 @@ const emptyParty = (): Party => ({ name: '', gstin: '', address: '', email: '', 
 
 const today = () => new Date().toISOString().slice(0, 10)
 
-interface Doc {
-  from: Party
-  to: Party
-  items: LineItem[]
-  meta: InvoiceMeta
-}
-
-const seed = (): Doc => ({
+const seed = (): InvoiceDoc => ({
   from: { name: '', gstin: '', address: '', email: '', phone: '' },
   to: emptyParty(),
   items: [blankItem()],
@@ -79,8 +75,7 @@ function Sub({ children }: { children: React.ReactNode }) {
 }
 
 export default function Studio() {
-  const [doc, setDoc, loaded] = usePersistentState<Doc>(KEY, seed())
-  const [saved, setSaved] = useState(false)
+  const [doc, setDoc, loaded, storageError] = usePersistentState(KEY, seed(), parseInvoiceDoc)
   const receiptRef = useRef<HTMLDivElement>(null)
   const logoInputRef = useRef<HTMLInputElement>(null)
   const importInputRef = useRef<HTMLInputElement>(null)
@@ -89,10 +84,8 @@ export default function Studio() {
   const totals = useMemo(() => computeTotals(items, meta), [items, meta])
 
   const patch = useCallback(
-    (fn: (d: Doc) => Doc) => {
+    (fn: (d: InvoiceDoc) => InvoiceDoc) => {
       setDoc((d) => fn(structuredClone(d)))
-      setSaved(true)
-      window.setTimeout(() => setSaved(false), 1200)
     },
     [setDoc],
   )
@@ -143,8 +136,8 @@ export default function Studio() {
     const f = e.target.files?.[0]
     if (!f) return
     try {
-      const parsed = JSON.parse(await f.text()) as Doc
-      if (parsed && parsed.items && parsed.meta) patch(() => parsed)
+      const parsed = parseInvoiceDoc(await f.text())
+      patch(() => parsed)
     } catch {
       alert('Not a valid invoice JSON file.')
     }
@@ -169,13 +162,18 @@ export default function Studio() {
       <Card id="editor" role="region" aria-label="Invoice editor" className="panel--editor no-print min-w-0 scroll-mt-4">
         <CardHeader className="flex items-center justify-between border-b pb-4">
           <CardTitle className="text-sm font-bold tracking-widest text-primary uppercase">Editor</CardTitle>
-          {saved || loaded ? (
-            <Badge variant={saved ? 'default' : 'secondary'} className="font-mono">
-              {saved ? 'saved' : 'autosaved'}
+          {loaded ? (
+            <Badge variant={storageError ? 'destructive' : 'secondary'} className="font-mono">
+              {storageError ? 'not saved' : 'autosave ready'}
             </Badge>
           ) : null}
         </CardHeader>
         <CardContent className="gap-0">
+          {storageError && (
+            <Alert variant="destructive" role="alert">
+              <AlertDescription>{storageError}</AlertDescription>
+            </Alert>
+          )}
           <Sub>Invoice</Sub>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-3">
             <Field id="inv-no" label="Number">
@@ -394,7 +392,7 @@ export default function Studio() {
         </div>
         <Receipt ref={receiptRef} from={from} to={to} items={items} meta={meta} />
         <p className="no-print mt-2 text-xs text-muted-foreground">
-          Grand total: <strong>{formatMoney(totals.grandTotal, cur)}</strong> · autosaved to this browser only.
+          Grand total: <strong>{formatMoney(totals.grandTotal, cur)}</strong> · {storageError ? 'not saved — export JSON to keep your work.' : 'autosaves to this browser only.'}
         </p>
       </section>
     </div>

@@ -1,33 +1,36 @@
 import { useEffect, useRef, useState } from 'react'
 
-/** localStorage-backed state; SSR-safe (reads only after mount). */
-export function usePersistentState<T>(key: string, initial: T): [T, React.Dispatch<React.SetStateAction<T>>, boolean] {
+/** localStorage-backed state; SSR-safe, with validation and visible storage failures. */
+export function usePersistentState<T>(key: string, initial: T, parse: (raw: string) => T): [T, React.Dispatch<React.SetStateAction<T>>, boolean, string] {
   const [value, setValue] = useState<T>(initial)
   const [loaded, setLoaded] = useState(false)
-  const first = useRef(true)
+  const [error, setError] = useState('')
+  const persisted = useRef(initial)
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem(key)
-      if (raw != null) setValue(JSON.parse(raw) as T)
+      if (raw != null) {
+        const restored = parse(raw)
+        persisted.current = restored
+        setValue(restored)
+      }
     } catch {
-      // ignore corrupt storage
+      setError('Saved invoice could not be loaded. A blank invoice is shown; the stored copy is unchanged until you edit or import. Export your work if browser storage is unavailable.')
     }
     setLoaded(true)
-  }, [key])
+  }, [key, parse])
 
   useEffect(() => {
-    if (first.current) {
-      first.current = false
-      return
-    }
-    if (!loaded) return
+    if (!loaded || value === persisted.current) return
     try {
       localStorage.setItem(key, JSON.stringify(value))
+      persisted.current = value
+      setError('')
     } catch {
-      // quota / private mode — ignore
+      setError('Changes are not saved in this browser. Export JSON to keep your work.')
     }
   }, [key, value, loaded])
 
-  return [value, setValue, loaded]
+  return [value, setValue, loaded, error]
 }

@@ -1,5 +1,5 @@
 @import '@chirag127/oriz-design/globals.css';
-@source '../../node_modules/@chirag127/oriz-shell/src';
+@import '@chirag127/oriz-shell/shell.css';
 
 /* Studio tokens map onto the shared kit tokens. */
 :root {
@@ -27,6 +27,5 @@
   --oz-ease-out: ease-out;
 }
 
-html { font-size: 18px; }
-body { font-family: var(--font-sans); line-height: 1.6; font-variant-numeric: tabular-nums; }
+body { font-variant-numeric: tabular-nums; }
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }

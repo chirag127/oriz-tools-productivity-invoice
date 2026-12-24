@@ -29,6 +29,29 @@ export interface InvoiceMeta {
   gstMode: 'none' | 'intra' | 'inter' // none | CGST+SGST | IGST
 }
 
+export interface InvoiceDoc {
+  from: Party
+  to: Party
+  items: LineItem[]
+  meta: InvoiceMeta
+}
+
+/** Accept only complete invoice documents; never install arbitrary JSON as editor state. */
+export function parseInvoiceDoc(raw: string): InvoiceDoc {
+  const value: unknown = JSON.parse(raw)
+  const record = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
+  const strings = (v: Record<string, unknown>, keys: string[]) => keys.every((key) => typeof v[key] === 'string')
+  const finite = (v: Record<string, unknown>, keys: string[]) => keys.every((key) => typeof v[key] === 'number' && Number.isFinite(v[key]))
+  const party = (v: unknown): v is Party => record(v) && strings(v, ['name', 'gstin', 'address', 'email', 'phone'])
+  if (!record(value) || !party(value.from) || !party(value.to) || !Array.isArray(value.items) ||
+      !value.items.every((item) => record(item) && strings(item, ['id', 'description']) && finite(item, ['qty', 'rate', 'taxPct'])) ||
+      !record(value.meta) || !strings(value.meta, ['number', 'date', 'dueDate', 'currency', 'notes', 'terms', 'logo']) ||
+      !finite(value.meta, ['discountPct', 'shipping']) || !['none', 'intra', 'inter'].includes(value.meta.gstMode as string)) {
+    throw new Error('Not a valid invoice JSON file.')
+  }
+  return value as unknown as InvoiceDoc
+}
+
 export interface Totals {
   subtotal: number
   discount: number
@@ -64,17 +87,25 @@ export function lineAmount(item: LineItem): number {
 
 /** Compute all invoice totals. Discount applied pre-tax on subtotal, pro-rated per line. */
 export function computeTotals(items: LineItem[], meta: InvoiceMeta): Totals {
-  const subtotal = round2(items.reduce((s, it) => s + lineAmount(it), 0))
+  const subtotalCents = items.reduce((sum, it) => sum + Math.round(lineAmount(it) * 100), 0)
+  const subtotal = subtotalCents / 100
   const discountPct = clampPct(meta.discountPct)
-  const discount = round2((subtotal * discountPct) / 100)
-  const discountFactor = subtotal > 0 ? (subtotal - discount) / subtotal : 1
+  const discountCents = Math.round((subtotalCents * discountPct) / 100)
+  const discount = discountCents / 100
+  const taxableCents = subtotalCents - discountCents
 
   const breakupMap = new Map<number, { taxable: number; tax: number }>()
   let taxTotal = 0
   let taxable = 0
+  let grossCents = 0
+  let allocatedCents = 0
   for (const it of items) {
-    const gross = lineAmount(it)
-    const net = round2(gross * discountFactor)
+    grossCents += Math.round(lineAmount(it) * 100)
+    // Round cumulative shares in invoice order; earlier lines receive half-cent ties.
+    // Differencing those shares allocates every cent, including the final remainder.
+    const cumulativeCents = subtotalCents > 0 ? Math.round((grossCents / subtotalCents) * taxableCents) : 0
+    const net = (cumulativeCents - allocatedCents) / 100
+    allocatedCents = cumulativeCents
     taxable += net
     const pct = meta.gstMode === 'none' ? 0 : clampPct(it.taxPct)
     const tax = round2((net * pct) / 100)

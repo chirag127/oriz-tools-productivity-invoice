@@ -9,12 +9,12 @@ const toc = [
   { id: 'about', label: 'About this tool' },
 ]
 ---
-<Card size="sm" className="no-print mb-4 lg:sticky lg:top-4 lg:mb-0 lg:w-64 lg:shrink-0 lg:self-start" role="navigation" aria-label="On this page">
+<Card size="sm" className="no-print mb-4 min-w-0 lg:mb-0 lg:w-48 lg:shrink-0 lg:self-start" role="navigation" aria-label="On this page">
   <p class="px-4 text-sm font-semibold text-muted-foreground">On this page</p>
   <ul class="grid gap-1 px-2">
     {toc.map((t) => (
       <li>
-        <a href={`#${t.id}`} class={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'w-full justify-start')}>{t.label}</a>
+        <a href={`#${t.id}`} class={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'h-auto min-h-9 w-full justify-start rounded-md py-2 whitespace-normal [overflow-wrap:anywhere]')}>{t.label}</a>
       </li>
     ))}
   </ul>

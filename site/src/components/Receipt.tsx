@@ -67,6 +67,7 @@ const Receipt = forwardRef<HTMLDivElement, Props>(({ from, to, items, meta }, re
         </div>
       </div>
 
+      <div className="rc-table-scroll" role="region" aria-label="Invoice line items" tabIndex={0}>
       <table className="rc-table">
         <thead>
           <tr>
@@ -96,6 +97,7 @@ const Receipt = forwardRef<HTMLDivElement, Props>(({ from, to, items, meta }, re
           ))}
         </tbody>
       </table>
+      </div>
 
       <div className="rc-foot">
         <div className="rc-notes">
