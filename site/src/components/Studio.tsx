@@ -4,7 +4,7 @@ import { Plus, X } from 'lucide-react'
 import { Alert, AlertDescription } from '@chirag127/oriz-shell/ui/alert'
 import { Badge } from '@chirag127/oriz-shell/ui/badge'
 import { Button } from '@chirag127/oriz-shell/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card'
+import { Card, CardContent, CardHeader } from '@chirag127/oriz-shell/ui/card'
 import { Input } from '@chirag127/oriz-shell/ui/input'
 import { Label } from '@chirag127/oriz-shell/ui/label'
 import { NativeSelect, NativeSelectOption } from '@chirag127/oriz-shell/ui/native-select'
@@ -161,7 +161,7 @@ export default function Studio() {
       {/* ---------------- EDITOR ---------------- */}
       <Card id="editor" role="region" aria-label="Invoice editor" className="panel--editor no-print min-w-0 scroll-mt-4">
         <CardHeader className="flex items-center justify-between border-b pb-4">
-          <CardTitle className="text-sm font-bold tracking-widest text-primary uppercase">Editor</CardTitle>
+          <h2 className="text-sm font-bold tracking-widest text-primary uppercase">Editor</h2>
           {loaded ? (
             <Badge variant={storageError ? 'destructive' : 'secondary'} className="font-mono">
               {storageError ? 'not saved' : 'autosave ready'}
