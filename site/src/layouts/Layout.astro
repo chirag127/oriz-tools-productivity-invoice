@@ -1,9 +1,9 @@
 ---
 import '../styles/global.css'
 import '../styles/studio.css'
-import Base from '@chirag127/oriz-shell/BaseLayout.astro'
-import Footer from '@chirag127/oriz-shell/Footer.astro'
-import Header from '@chirag127/oriz-shell/Header.astro'
+import Base from '@chirag127/oriz-astro/BaseLayout.astro'
+import Footer from '@chirag127/oriz-astro/Footer.astro'
+import Header from '@chirag127/oriz-astro/Header.astro'
 
 interface Props {
   title?: string
@@ -50,7 +50,7 @@ const nav = [{ label: 'Invoice', href: base }]
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
   </Fragment>
-  <Header slot="header" name="Oriz Invoice" homeHref={base} section="Invoice" nav={nav} />
+  <Header slot="header" name="Oriz Invoice" homeHref={base} nav={nav} />
   <slot />
-  <Footer slot="footer" name="Oriz Invoice" blurb="Free GST invoice generator. Runs in your browser." sectionTitle="Invoice" links={nav} toolsTitle="Source" tools={[{ label: 'GitHub', href: 'https://github.com/chirag127/oriz-invoice' }]} credit="100% client-side, no upload, no signup." />
+  <Footer slot="footer" name="Oriz Invoice" blurb="Free GST invoice generator. Runs in your browser." sectionTitle="Invoice" links={nav} toolsTitle="Source" tools={[{ label: 'GitHub', href: 'https://github.com/chirag127/oriz-invoice' }]} home={{ label: 'Oriz home', href: 'https://oriz.in/' }} legal={[{ label: 'Privacy policy', href: '/legal/privacy/' }, { label: 'Terms of use', href: '/legal/terms/' }, { label: 'Cookies', href: '/legal/cookies/' }]} license="MIT" sourceHref="https://github.com/chirag127" copyright={`© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under `} credit="100% client-side, no upload, no signup." />
 </Base>

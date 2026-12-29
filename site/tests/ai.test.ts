@@ -32,14 +32,14 @@ vi.mock('react', async (original) => ({
   useCallback: (callback: unknown) => callback,
   useEffect: () => {},
 }))
-vi.mock('@chirag127/oriz-shell/ui/alert', () => ({ Alert: 'Alert', AlertDescription: 'AlertDescription' }))
-vi.mock('@chirag127/oriz-shell/ui/button', () => ({ Button: 'Button' }))
-vi.mock('@chirag127/oriz-shell/ui/card', () => ({ Card: 'Card', CardContent: 'CardContent', CardAction: 'CardAction', CardHeader: 'CardHeader', CardTitle: 'CardTitle' }))
-vi.mock('@chirag127/oriz-shell/ui/input', () => ({ Input: 'Input' }))
-vi.mock('@chirag127/oriz-shell/ui/label', () => ({ Label: 'Label' }))
-vi.mock('@chirag127/oriz-shell/ui/textarea', () => ({ Textarea: 'Textarea' }))
-vi.mock('@chirag127/oriz-shell/ui/badge', () => ({ Badge: 'Badge' }))
-vi.mock('@chirag127/oriz-shell/ui/native-select', () => ({ NativeSelect: 'NativeSelect', NativeSelectOption: 'NativeSelectOption' }))
+vi.mock('@chirag127/oriz-ui/alert', () => ({ Alert: 'Alert', AlertDescription: 'AlertDescription' }))
+vi.mock('@chirag127/oriz-ui/button', () => ({ Button: 'Button' }))
+vi.mock('@chirag127/oriz-ui/card', () => ({ Card: 'Card', CardContent: 'CardContent', CardAction: 'CardAction', CardHeader: 'CardHeader', CardTitle: 'CardTitle' }))
+vi.mock('@chirag127/oriz-ui/input', () => ({ Input: 'Input' }))
+vi.mock('@chirag127/oriz-ui/label', () => ({ Label: 'Label' }))
+vi.mock('@chirag127/oriz-ui/textarea', () => ({ Textarea: 'Textarea' }))
+vi.mock('@chirag127/oriz-ui/badge', () => ({ Badge: 'Badge' }))
+vi.mock('@chirag127/oriz-ui/native-select', () => ({ NativeSelect: 'NativeSelect', NativeSelectOption: 'NativeSelectOption' }))
 
 type Element = ReactElement<Record<string, any>>
 function elements(node: ReactNode): Element[] {

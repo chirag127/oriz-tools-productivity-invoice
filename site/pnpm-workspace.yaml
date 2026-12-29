@@ -1,0 +1,15 @@
+packages: []
+allowBuilds:
+  sharp@0.35.2: true
+  sharp@0.34.5: true
+  esbuild@0.27.7: true
+  esbuild@0.25.12: true
+  esbuild@0.28.1: true
+  workerd@1.20260801.1: true
+overrides:
+  '@chirag127/oriz-theme': file:vendor/chirag127-oriz-theme-0.1.0.tgz
+  '@chirag127/oriz-astro': file:vendor/chirag127-oriz-astro-0.1.0.tgz
+  '@chirag127/oriz-ui': file:vendor/chirag127-oriz-ui-0.1.0.tgz
+  '@chirag127/oriz-core': file:vendor/chirag127-oriz-core-0.1.0.tgz
+  '@chirag127/oriz-browser': file:vendor/chirag127-oriz-browser-0.1.0.tgz
+  '@chirag127/oriz-search': file:vendor/chirag127-oriz-search-0.1.0.tgz

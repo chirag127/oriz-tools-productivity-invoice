@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { Loader2 } from 'lucide-react'
-import { Alert, AlertDescription } from '@chirag127/oriz-shell/ui/alert'
-import { Badge } from '@chirag127/oriz-shell/ui/badge'
-import { Button } from '@chirag127/oriz-shell/ui/button'
-import { Card, CardContent } from '@chirag127/oriz-shell/ui/card'
-import { Textarea } from '@chirag127/oriz-shell/ui/textarea'
+import { Alert, AlertDescription } from '@chirag127/oriz-ui/alert'
+import { Badge } from '@chirag127/oriz-ui/badge'
+import { Button } from '@chirag127/oriz-ui/button'
+import { Card, CardContent } from '@chirag127/oriz-ui/card'
+import { Textarea } from '@chirag127/oriz-ui/textarea'
 
 interface Props {
   /** short context: what the invoice is for */
