@@ -58,7 +58,8 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,woff,woff2}'],
         navigateFallback: '/apps/invoice/',
-        navigateFallbackDenylist: [/^\/apps\/invoice\/\.well-known\//],
+        navigateFallbackAllowlist: [/^\/apps\/invoice\//],
+        navigateFallbackDenylist: [/^\/apps\/invoice\/(?:api|\.well-known)(?:[/?]|$)/],
         runtimeCaching: [
           {
             // AI generation (g4f / pollinations) — always try network first,
@@ -66,7 +67,7 @@ export default defineConfig({
             urlPattern: /^https:\/\/[^/]*(?:pollinations\.ai|g4f|gpt4free)/,
             handler: 'NetworkFirst',
             options: {
-              cacheName: 'invoice-ai',
+              cacheName: 'oriz-app-invoice-ai',
               networkTimeoutSeconds: 10,
               expiration: { maxEntries: 32, maxAgeSeconds: 60 * 60 * 24 },
             },
