@@ -6,21 +6,24 @@ import tailwindcss from '@tailwindcss/vite'
 import { AstroPWAIntegration as AstroPwa } from '@vite-pwa/astro'
 
 export default defineConfig({
-  site: 'https://invoice.oriz.in',
+  site: 'https://oriz.in',
+  base: '/apps/invoice/',
+  trailingSlash: 'always',
   output: 'static',
   integrations: [
     react(),
     sitemap(),
     AstroPwa({
       registerType: 'autoUpdate',
+      scope: '/apps/invoice/',
       injectRegister: 'script-defer',
       manifest: {
-        id: '/',
+        id: '/apps/invoice/',
         name: 'oriz Invoice',
         short_name: 'Invoice',
         description: 'Free GST-aware invoice generator — line items, auto totals + tax, any currency, your logo, print to PDF. 100% in your browser.',
-        start_url: '/',
-        scope: '/',
+        start_url: '/apps/invoice/',
+        scope: '/apps/invoice/',
         display: 'standalone',
         orientation: 'any',
         categories: ['business'],
@@ -29,23 +32,23 @@ export default defineConfig({
         background_color: '#ffffff',
         theme_color: '#ffffff',
         icons: [
-          { src: '/icons/icon-192.png', type: 'image/png', sizes: '192x192', purpose: 'any' },
-          { src: '/icons/icon-256.png', type: 'image/png', sizes: '256x256', purpose: 'any' },
-          { src: '/icons/icon-384.png', type: 'image/png', sizes: '384x384', purpose: 'any' },
-          { src: '/icons/icon-512.png', type: 'image/png', sizes: '512x512', purpose: 'any' },
-          { src: '/icons/maskable-512.png', type: 'image/png', sizes: '512x512', purpose: 'maskable' },
-          { src: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' },
+          { src: '/apps/invoice/icons/icon-192.png', type: 'image/png', sizes: '192x192', purpose: 'any' },
+          { src: '/apps/invoice/icons/icon-256.png', type: 'image/png', sizes: '256x256', purpose: 'any' },
+          { src: '/apps/invoice/icons/icon-384.png', type: 'image/png', sizes: '384x384', purpose: 'any' },
+          { src: '/apps/invoice/icons/icon-512.png', type: 'image/png', sizes: '512x512', purpose: 'any' },
+          { src: '/apps/invoice/icons/maskable-512.png', type: 'image/png', sizes: '512x512', purpose: 'maskable' },
+          { src: '/apps/invoice/favicon.svg', type: 'image/svg+xml', sizes: 'any' },
         ],
         screenshots: [
           {
-            src: '/screenshots/desktop.png',
+            src: '/apps/invoice/screenshots/desktop.png',
             type: 'image/png',
             sizes: '1280x800',
             form_factor: 'wide',
             label: 'oriz Invoice studio on desktop',
           },
           {
-            src: '/screenshots/mobile.png',
+            src: '/apps/invoice/screenshots/mobile.png',
             type: 'image/png',
             sizes: '390x844',
             label: 'oriz Invoice on mobile',
@@ -54,7 +57,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,woff,woff2}'],
-        navigateFallbackDenylist: [/^\/\.well-known\//],
+        navigateFallback: '/apps/invoice/',
+        navigateFallbackDenylist: [/^\/apps\/invoice\/\.well-known\//],
         runtimeCaching: [
           {
             // AI generation (g4f / pollinations) — always try network first,

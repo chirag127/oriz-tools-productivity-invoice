@@ -9,11 +9,13 @@ interface Props {
   title?: string
   description?: string
 }
+const base = import.meta.env.BASE_URL
+const appUrl = new URL(base, Astro.site ?? 'https://oriz.in').href
 const {
   title = 'oriz Invoice: free GST invoice generator, no signup',
   description = 'Free online GST invoice generator: line items, auto totals + CGST/SGST/IGST, any currency, your logo, print to PDF. 100% in your browser, no signup.',
 } = Astro.props
-const ogImage = new URL('/screenshots/desktop.png', Astro.site).href
+const ogImage = new URL(`${base}screenshots/desktop.png`, Astro.site ?? 'https://oriz.in').href
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -21,7 +23,7 @@ const jsonLd = [
     name: 'oriz Invoice',
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web',
-    url: 'https://invoice.oriz.in',
+    url: appUrl,
     description,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     featureList: [
@@ -34,21 +36,21 @@ const jsonLd = [
     ],
   },
 ]
-const nav = [{ label: 'Invoice', href: '/' }]
+const nav = [{ label: 'Invoice', href: base }]
 ---
-<Base title={title} description={description} siteName="oriz Invoice" siteUrl="https://invoice.oriz.in" jsonLd={jsonLd} isAppPage>
+<Base title={title} description={description} siteName="oriz Invoice" siteUrl={appUrl} jsonLd={jsonLd} isAppPage>
   <Fragment slot="head">
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <script src="/registerSW.js" defer></script>
+    <link rel="manifest" href={`${base}manifest.webmanifest`} />
+    <link rel="apple-touch-icon" href={`${base}icons/icon-192.png`} />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <script src={`${base}registerSW.js`} defer></script>
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
   </Fragment>
-  <Header slot="header" name="Oriz Invoice" homeHref="/" section="Invoice" nav={nav} />
+  <Header slot="header" name="Oriz Invoice" homeHref={base} section="Invoice" nav={nav} />
   <slot />
   <Footer slot="footer" name="Oriz Invoice" blurb="Free GST invoice generator. Runs in your browser." sectionTitle="Invoice" links={nav} toolsTitle="Source" tools={[{ label: 'GitHub', href: 'https://github.com/chirag127/oriz-invoice' }]} credit="100% client-side, no upload, no signup." />
 </Base>

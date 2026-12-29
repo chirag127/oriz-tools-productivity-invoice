@@ -7,7 +7,7 @@
 [![Last commit](https://img.shields.io/github/last-commit/chirag127/oriz-invoice)](https://github.com/chirag127/oriz-invoice/commits)
 [![Built with Astro](https://img.shields.io/badge/Built%20with-Astro-BC52EE?logo=astro&logoColor=white)](https://astro.build)
 
-**Live app:** https://invoice.oriz.in · **About:** https://chirag127.github.io/oriz-invoice/ · **Repo:** https://github.com/chirag127/oriz-invoice
+**Live app:** https://oriz.in/apps/invoice/ · **About:** https://chirag127.github.io/oriz-invoice/ · **Repo:** https://github.com/chirag127/oriz-invoice
 
 A free, GST-aware invoice generator for freelancers and small businesses in India (and beyond). Add line items and get live totals, tax breakup (CGST+SGST or IGST), multi-currency formatting, your logo, and a clean print-to-PDF — including amount-in-words. Everything runs in your browser: invoice data is stored only in `localStorage` on your device and never leaves it.
 
@@ -75,7 +75,7 @@ oriz-invoice/
 
 ## Screenshots
 
-See the live app in action at **https://invoice.oriz.in**.
+See the live app in action at **https://oriz.in/apps/invoice/**.
 
 ## Quick start
 
@@ -97,7 +97,7 @@ Fully client-side — **no environment variables required**. Invoice data lives 
 
 One of ~80 sites in the [oriz](https://blog.oriz.in) family — a fleet of small, fast, client-side tools that run **$0 on the Cloudflare free tier**.
 
-> **Hosting:** the canonical live app is served from **Cloudflare Pages** at [invoice.oriz.in](https://invoice.oriz.in). GitHub Pages serves a separate info/landing page at [chirag127.github.io/oriz-invoice](https://chirag127.github.io/oriz-invoice/).
+> **Hosting:** the canonical live app is served from **Cloudflare Pages** at [oriz.in/apps/invoice/](https://oriz.in/apps/invoice/). GitHub Pages serves a separate info/landing page at [chirag127.github.io/oriz-invoice](https://chirag127.github.io/oriz-invoice/).
 
 ## Related projects
 

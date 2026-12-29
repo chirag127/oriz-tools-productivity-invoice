@@ -1,15 +1,15 @@
 # oriz Invoice — full site content
 
-> Free GST invoice generator. https://invoice.oriz.in
+> Free GST invoice generator. https://oriz.in/apps/invoice/
 > 100% client-side: no upload, no signup, no server. Invoice data is stored only in localStorage on your device. Optional AI runs through the browser via a keyless multi-provider gateway; the tool works fully without it.
 
 ## What it is
 
-oriz Invoice (invoice.oriz.in) is a free invoice generator for freelancers and small businesses, tuned for Indian GST but usable for any currency. Bill a client in seconds: add line items with live totals, apply GST-aware tax (CGST/SGST for intra-state or IGST for inter-state), choose from 9 currencies, drop in your logo, fill business + client details including GSTIN, then print to a clean PDF with the grand total spelled out in words. Everything runs in your browser — nothing is uploaded, there is no signup, and the invoice autosaves locally.
+oriz Invoice (oriz.in/apps/invoice/) is a free invoice generator for freelancers and small businesses, tuned for Indian GST but usable for any currency. Bill a client in seconds: add line items with live totals, apply GST-aware tax (CGST/SGST for intra-state or IGST for inter-state), choose from 9 currencies, drop in your logo, fill business + client details including GSTIN, then print to a clean PDF with the grand total spelled out in words. Everything runs in your browser — nothing is uploaded, there is no signup, and the invoice autosaves locally.
 
 ## Hero
 
-Eyebrow: invoice.oriz.in · the ledger
+Eyebrow: oriz.in/apps/invoice/ · the ledger
 Headline: Free GST invoice generator
 Lede: Bill a client in seconds. Line items with live totals, GST-aware tax (CGST/SGST or IGST), any currency, your logo, and clean print-to-PDF — with the grand total spelled out in words. Everything stays in your browser: nothing is uploaded, no signup.
 Spec chips: auto totals + tax · INR / GST + 8 currencies · print → PDF · autosaves locally
@@ -81,12 +81,12 @@ Do I need the AI? No. AI drafting is optional; the invoice is fully usable witho
 
 ## Tech
 
-Astro (static output) + React 19 islands + Tailwind v4. Shared atomic packages: `@chirag127/oz-tokens-base` (design tokens), `@chirag127/oz-chrome` (site chrome), `@chirag127/oz-file` (file read/drop/download/print helpers), `@chirag127/oz-ai` (keyless g4f AI client). Pure logic — totals, tax, number-to-words — is unit-tested with vitest. Installable PWA (Workbox precache + NetworkFirst for AI). Hosted on Cloudflare Pages at invoice.oriz.in.
+Astro (static output) + React 19 islands + Tailwind v4. Shared atomic packages: `@chirag127/oz-tokens-base` (design tokens), `@chirag127/oz-chrome` (site chrome), `@chirag127/oz-file` (file read/drop/download/print helpers), `@chirag127/oz-ai` (keyless g4f AI client). Pure logic — totals, tax, number-to-words — is unit-tested with vitest. Installable PWA (Workbox precache + NetworkFirst for AI). Hosted on Cloudflare Pages at oriz.in/apps/invoice/.
 
 ## Links
 
-- Live app: https://invoice.oriz.in
+- Live app: https://oriz.in/apps/invoice/
 - Info page: https://chirag127.github.io/oriz-invoice/
 - Source: https://github.com/chirag127/oriz-invoice
-- llms.txt: https://invoice.oriz.in/llms.txt
+- llms.txt: https://oriz.in/apps/invoice/llms.txt
 - License: MIT © 2026 Chirag Singhal

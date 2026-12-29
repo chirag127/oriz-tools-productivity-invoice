@@ -16,8 +16,8 @@ interface Props {
 type Kind = 'terms' | 'item'
 
 /**
- * Optional AI polish. Lazy-imports @chirag127/oz-ai only when triggered, so the
- * heavy g4f bundle never touches first paint. If every provider is down it
+ * Optional AI polish. Lazy-imports @chirag127/oriz-ai only when triggered, so the
+ * AI client never touches first paint. If every provider is down it
  * shows an error and the core tool keeps working.
  */
 export default function AiDraft({ context, onAccept }: Props) {
@@ -30,15 +30,20 @@ export default function AiDraft({ context, onAccept }: Props) {
     setErr('')
     setDraft('')
     try {
-      const { complete } = await import('@chirag127/oz-ai')
+      // Keep the optional AI bundle off first paint; load only after the user's action.
+      const { createAiClient } = await import('@chirag127/oriz-ai')
       const desc = context.trim() || 'a general professional service'
       const prompt =
         kind === 'terms'
           ? `Write concise, professional invoice payment-terms and scope-of-work notes for: ${desc}. 2-4 short sentences. Include payment window and late-fee note. Plain text, no markdown, no preamble.`
           : `Suggest one clear, professional invoice line-item description for: ${desc}. Under 12 words. Plain text only, no quotes, no preamble.`
-      const text = await complete(prompt, {
-        system: 'You are a precise invoicing assistant. Output only the requested text. Never add commentary.',
-      })
+      const text = await createAiClient().chat({
+        messages: [
+          { role: 'system', content: 'You are a precise invoicing assistant. Output only the requested text. Never add commentary.' },
+          { role: 'user', content: prompt },
+        ],
+        privacy: 'no-log',
+      }).text
       setDraft(text.trim())
     } catch {
       setErr('AI unavailable right now — all providers busy. Type it manually; the invoice works without AI.')

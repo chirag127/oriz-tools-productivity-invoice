@@ -12,9 +12,18 @@
   <link rel="stylesheet" href="./oriz-design.css" />
   <script>
     const theme = matchMedia('(prefers-color-scheme: dark)');
-    const applyTheme = () => document.documentElement.classList.toggle('dark', theme.matches);
+    const applyTheme = () => {
+      let choice;
+      try { choice = localStorage.getItem('theme'); } catch {}
+      const dark = choice === 'dark' || (choice !== 'light' && theme.matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    };
     applyTheme();
     theme.addEventListener('change', applyTheme);
+    addEventListener('storage', (event) => {
+      if (event.key === 'theme' || event.key === null) applyTheme();
+    });
   </script>
   <style>
     .oriz-static .oriz-page { max-width: 52rem; padding-block: clamp(2rem, 6vw, 4rem); }
@@ -47,14 +56,14 @@
       </p>
 
       <div class="cta">
-        <a class="btn btn--primary" href="https://invoice.oriz.in">Open the live app →</a>
+        <a class="btn btn--primary" href="https://oriz.in/apps/invoice/">Open the live app →</a>
         <a class="btn" href="https://github.com/chirag127/oriz-invoice">Source on GitHub</a>
-        <a class="btn" href="https://invoice.oriz.in/llms.txt">llms.txt</a>
+        <a class="btn" href="https://oriz.in/apps/invoice/llms.txt">llms.txt</a>
       </div>
 
       <p class="note">
         This is the project info page. The actual tool lives at
-        <a href="https://invoice.oriz.in">invoice.oriz.in</a> — this page just
+        <a href="https://oriz.in/apps/invoice/">oriz.in/apps/invoice/</a> — this page just
         explains what it is.
       </p>
 
@@ -88,7 +97,7 @@
       </p>
 
       <footer>
-        Live app: <a href="https://invoice.oriz.in">invoice.oriz.in</a> ·
+        Live app: <a href="https://oriz.in/apps/invoice/">oriz.in/apps/invoice/</a> ·
         Source: <a href="https://github.com/chirag127/oriz-invoice">github.com/chirag127/oriz-invoice</a> ·
         MIT © 2026 Chirag Singhal
       </footer>
