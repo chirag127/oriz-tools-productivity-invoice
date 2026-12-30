@@ -61,6 +61,30 @@ it('restores a valid exported invoice without rewriting it', () => {
   expect(localStorage.setItem).not.toHaveBeenCalled()
 })
 
+it.each([
+  'https://example.invalid/logo.png',
+  'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=',
+  'data:image/png;base64,PHN2Zz48L3N2Zz4=',
+])('does not restore or overwrite an invoice with an unsafe logo', (logo) => {
+  const saved = { ...initial, meta: { ...initial.meta, logo } }
+  vi.mocked(localStorage.getItem).mockReturnValue(JSON.stringify(saved))
+  render()
+  const [value, , loaded, error] = render()
+  expect(value).toEqual(initial)
+  expect(loaded).toBe(true)
+  expect(error).toContain('stored copy is unchanged')
+  expect(localStorage.setItem).not.toHaveBeenCalled()
+})
+
+it('restores an embedded raster logo without rewriting it', () => {
+  const logo = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/aQAAAABJRU5ErkJggg=='
+  const saved = { ...initial, meta: { ...initial.meta, logo } }
+  vi.mocked(localStorage.getItem).mockReturnValue(JSON.stringify(saved))
+  render()
+  expect(render()[0].meta.logo).toBe(logo)
+  expect(localStorage.setItem).not.toHaveBeenCalled()
+})
+
 it('reports a failed atomic save and recovers on a later edit', () => {
   vi.mocked(localStorage.getItem).mockReturnValue(JSON.stringify(initial))
   render()

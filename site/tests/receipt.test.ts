@@ -23,3 +23,17 @@ it('prints a reconciled discount and total after a valid JSON round-trip', () =>
   expect(html).toContain('₹0.09')
   expect(html).toContain('Rupees Zero and Paise Nine only')
 })
+
+it.each([
+  '',
+  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/aQAAAABJRU5ErkJggg==',
+])('renders an imported raster logo in the printable receipt only when present', (logo) => {
+  const party = { name: '', gstin: '', address: '', email: '', phone: '' }
+  const document: InvoiceDoc = {
+    from: party, to: party, items: [],
+    meta: { number: 'TEST', date: '', dueDate: '', currency: 'INR', notes: '', terms: '', logo, discountPct: 0, shipping: 0, gstMode: 'none' },
+  }
+  const html = renderToStaticMarkup(createElement(Receipt, parseInvoiceDoc(JSON.stringify(document))))
+  if (logo) expect(html).toContain(`src="${logo}"`)
+  else expect(html).not.toContain('class="rc-logo"')
+})

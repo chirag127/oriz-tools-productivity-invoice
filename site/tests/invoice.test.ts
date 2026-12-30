@@ -43,6 +43,30 @@ describe('invoice document parsing', () => {
     expect(parseInvoiceDoc(JSON.stringify(doc()))).toEqual(doc())
   })
 
+  it.each([
+    '',
+    'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/aQAAAABJRU5ErkJggg==',
+    'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',
+  ])('preserves an empty or embedded raster logo on import', (logo) => {
+    const invoice = { ...doc(), meta: meta({ logo }) }
+    expect(parseInvoiceDoc(JSON.stringify(invoice)).meta.logo).toBe(logo)
+  })
+
+  it.each([
+    'https://example.invalid/logo.png',
+    '//example.invalid/logo.png',
+    '/apps/invoice/logo.png',
+    'blob:https://example.invalid/id',
+    'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=',
+    'data:image/png;base64,PHN2Zz48L3N2Zz4=',
+    'data:image/png;base64,iVBORw0KGgo!',
+    'data:image/png;base64,iVBORw0KGgo=',
+    'data:image/png;base64,iVBORw0KGgp=',
+    'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/aQAAAABJRU5ErkJggg==\n',
+  ])('rejects unsafe or malformed imported logos: %s', (logo) => {
+    expect(() => parseInvoiceDoc(JSON.stringify({ ...doc(), meta: meta({ logo }) }))).toThrow('Not a valid invoice JSON file.')
+  })
+
   it.each([null, { items: [], meta: {} }, { ...doc(), items: {} }, { ...doc(), from: null },
     { ...doc(), meta: { ...meta(), shipping: '2' } },
     { ...doc(), items: [{ ...item(), qty: null }] },

@@ -15,6 +15,7 @@ import {
   CURRENCIES,
   computeTotals,
   formatMoney,
+  isValidLogo,
   lineAmount,
   nextInvoiceNumber,
   parseInvoiceDoc,
@@ -79,6 +80,7 @@ export default function Studio() {
   const receiptRef = useRef<HTMLDivElement>(null)
   const logoInputRef = useRef<HTMLInputElement>(null)
   const importInputRef = useRef<HTMLInputElement>(null)
+  const logoSelection = useRef(0)
 
   const { from, to, items, meta } = doc
   const totals = useMemo(() => computeTotals(items, meta), [items, meta])
@@ -99,30 +101,32 @@ export default function Studio() {
   const addItem = () => patch((d) => ({ ...d, items: [...d.items, blankItem()] }))
   const removeItem = (id: string) => patch((d) => ({ ...d, items: d.items.filter((it) => it.id !== id) }))
 
+  const setLogoFile = useCallback(async (file: File) => {
+    const selection = ++logoSelection.current
+    try {
+      const url = await readAsDataURL(file)
+      if (selection !== logoSelection.current) return
+      if (!url || !isValidLogo(url)) throw new Error('Invalid logo')
+      patch((d) => ({ ...d, meta: { ...d.meta, logo: url } }))
+    } catch {
+      if (selection === logoSelection.current) alert('Choose a valid PNG, JPEG, GIF, WebP, BMP, or AVIF image for your logo.')
+    }
+  }, [patch])
+
   const dropRef = useCallback(
     (node: HTMLButtonElement | null) => {
       if (!node) return
-      onDropZone(
-        node,
-        async (files) => {
-          const f = files[0]
-          if (f && f.type.startsWith('image/')) {
-            const url = await readAsDataURL(f)
-            patch((d) => ({ ...d, meta: { ...d.meta, logo: url } }))
-          }
-        },
-        { dragClass: 'drag' },
-      )
+      onDropZone(node, (files) => {
+        if (files[0]) void setLogoFile(files[0])
+      }, { dragClass: 'drag' })
     },
-    [patch],
+    [setLogoFile],
   )
 
   async function pickLogo(e: React.ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0]
-    if (f) {
-      const url = await readAsDataURL(f)
-      patch((d) => ({ ...d, meta: { ...d.meta, logo: url } }))
-    }
+    e.target.value = ''
+    if (f) await setLogoFile(f)
   }
 
   const exportJson = () => {
@@ -137,6 +141,7 @@ export default function Studio() {
     if (!f) return
     try {
       const parsed = parseInvoiceDoc(await f.text())
+      logoSelection.current++
       patch(() => parsed)
     } catch {
       alert('Not a valid invoice JSON file.')
@@ -145,7 +150,10 @@ export default function Studio() {
   }
 
   const reset = () => {
-    if (confirm('Clear this invoice and start fresh?')) patch(() => seed())
+    if (confirm('Clear this invoice and start fresh?')) {
+      logoSelection.current++
+      patch(() => seed())
+    }
   }
 
   const cur = meta.currency
@@ -229,9 +237,9 @@ export default function Studio() {
             {meta.logo ? <img src={meta.logo} alt="logo preview" className="max-h-16 max-w-full" /> : null}
             {meta.logo ? 'Click or drop to replace logo' : 'Click or drop an image for your logo'}
           </Button>
-          <input ref={logoInputRef} type="file" accept="image/*" hidden aria-label="Logo file" onChange={pickLogo} />
+          <input ref={logoInputRef} type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/bmp,image/avif" hidden aria-label="Logo file" onChange={pickLogo} />
           {meta.logo && (
-            <Button type="button" variant="ghost" size="sm" className="mt-2 w-fit" onClick={() => setMeta('logo', '')}>
+            <Button type="button" variant="ghost" size="sm" className="mt-2 w-fit" onClick={() => { logoSelection.current++; setMeta('logo', '') }}>
               Remove logo
             </Button>
           )}

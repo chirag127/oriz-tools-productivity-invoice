@@ -14,7 +14,7 @@ import { Badge } from '@chirag127/oriz-ui/badge'
         <p class="text-lg text-muted-foreground max-w-[70ch]">
           Bill a client in seconds. Line items with live totals, GST-aware tax (CGST/SGST or IGST),
           any currency, your logo, and clean print to PDF, with the grand total spelled out in words.
-          Everything stays in your browser: nothing is uploaded, no signup.
+          Edit and export locally, with no signup. Optional AI uses your line-item descriptions and client name.
         </p>
         <ul class="flex flex-wrap gap-2 pt-1">
           {['auto totals + tax', 'INR / GST + 8 currencies', 'print to PDF', 'autosaves locally'].map((t) => (
@@ -25,7 +25,7 @@ import { Badge } from '@chirag127/oriz-ui/badge'
       <Studio client:load />
       <section id="about" class="no-print mt-10 scroll-mt-4 space-y-3 oriz-reading">
         <h2 class="text-2xl font-semibold">About this tool</h2>
-        <p class="max-w-[70ch]">Fill in your business, your client and the line items. Totals, CGST/SGST or IGST and the amount in words update as you type. Use Print / Save PDF for a clean copy, or export the invoice as JSON to reopen it later. Data never leaves this browser.</p>
+        <p class="max-w-[70ch]">Fill in your business, your client and the line items. Totals, CGST/SGST or IGST and the amount in words update as you type. Editing, printing and JSON export run locally. Optional AI sends line-item descriptions and the client name to an eligible provider, which may be a local server that keeps logs.</p>
       </section>
     </article>
   </div>

@@ -1,6 +1,6 @@
 # oriz-invoice
 
-> GST-aware invoice generator — line items, auto totals + tax, multi-currency, logo, print → PDF, amount-in-words. 100% client-side, no signup.
+> GST-aware invoice generator — line items, auto totals + tax, multi-currency, logo, print → PDF, amount-in-words. Local editing and export, no signup.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/chirag127/oriz-invoice?style=social)](https://github.com/chirag127/oriz-invoice/stargazers)
@@ -9,7 +9,7 @@
 
 **Live app:** https://oriz.in/apps/invoice/ · **About:** https://chirag127.github.io/oriz-invoice/ · **Repo:** https://github.com/chirag127/oriz-invoice
 
-A free, GST-aware invoice generator for freelancers and small businesses in India (and beyond). Add line items and get live totals, tax breakup (CGST+SGST or IGST), multi-currency formatting, your logo, and a clean print-to-PDF — including amount-in-words. Everything runs in your browser: invoice data is stored only in `localStorage` on your device and never leaves it.
+A free, GST-aware invoice generator for freelancers and small businesses in India (and beyond). Add line items and get live totals, tax breakup (CGST+SGST or IGST), multi-currency formatting, your logo, and a clean print-to-PDF — including amount-in-words. Editing, autosave and export run locally. Optional AI sends line-item descriptions and the client name to an eligible provider, including a configured local server that may keep logs.
 
 ⭐ If this is useful, please [star the repo](https://github.com/chirag127/oriz-invoice/stargazers) — it helps others find it.
 
@@ -46,7 +46,7 @@ flowchart TD
 - **Client + business details** including GSTIN.
 - **Print → PDF** — scoped print stylesheet, receipt-paper preview.
 - **Export / import** invoice as JSON.
-- **Autosave** to `localStorage`; no signup, no server, no AI.
+- **Autosave** to `localStorage`; no signup. Optional AI drafting uses line-item descriptions and the client name with a no-log privacy floor.
 
 ## Tech stack
 
@@ -91,7 +91,7 @@ npm run deploy    # build + wrangler pages deploy (Cloudflare Pages)
 
 ## Configuration
 
-Fully client-side — **no environment variables required**. Invoice data lives only in your browser's `localStorage`.
+The core editor runs locally with **no environment variables required**. Optional AI can use on-device models, a configured local server, or eligible providers marked nonlogging; a local server may keep logs.
 
 ## Part of the oriz family
 

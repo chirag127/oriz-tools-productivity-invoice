@@ -72,6 +72,16 @@ const accept = vi.fn()
 function render() { hooks.render(); return elements(AiDraft({ context: 'Design work for Ada', onAccept: accept })) }
 beforeEach(() => accept.mockReset())
 
+it('discloses the AI prompt context and possible local-server logging at both actions', () => {
+  const tree = render()
+  const disclosure = control(tree, e => e.props.id === 'invoice-ai-privacy')
+  expect(text(disclosure.children)).toContain('line-item descriptions and client name')
+  expect(text(disclosure.children)).toContain('local server may keep logs')
+  expect(button(tree, 'Draft terms / scope')['aria-describedby']).toBe('invoice-ai-privacy')
+  expect(button(tree, 'Suggest line wording')['aria-describedby']).toBe('invoice-ai-privacy')
+  expect(transport.create).not.toHaveBeenCalled()
+})
+
 it('generates only on request and requires separate acceptance of the personal-data draft', async () => {
   render()
   expect(transport.create).not.toHaveBeenCalled()

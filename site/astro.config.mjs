@@ -5,6 +5,9 @@ import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
 import { AstroPWAIntegration as AstroPwa } from '@vite-pwa/astro'
 
+// This app has only one page; never substitute it for a missing resource or legal URL.
+export const invoiceNavigationAllowlist = [/^\/apps\/invoice\/?(?:\?.*)?$/]
+
 export default defineConfig({
   site: 'https://oriz.in',
   base: '/apps/invoice/',
@@ -56,10 +59,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,woff,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,woff,woff2,txt}'],
         navigateFallback: '/apps/invoice/',
-        navigateFallbackAllowlist: [/^\/apps\/invoice\//],
-        navigateFallbackDenylist: [/^\/apps\/invoice\/(?:api|\.well-known)(?:[/?]|$)/],
+        navigateFallbackAllowlist: invoiceNavigationAllowlist,
         runtimeCaching: [
           {
             // AI generation (g4f / pollinations) — always try network first,

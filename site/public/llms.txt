@@ -1,6 +1,6 @@
 # oriz Invoice
 
-> Free, GST-aware invoice generator that runs 100% in your browser. Build line items with live totals and per-line tax (CGST/SGST or IGST), pick any of 9 currencies, drop in your logo, and print to PDF with the grand total spelled out in words. No upload, no signup, no server — invoice data lives only in your browser's localStorage.
+> Free, GST-aware invoice generator with local editing, autosave and export. Build line items with live totals and per-line tax (CGST/SGST or IGST), pick any of 9 currencies, add your logo, and print to PDF. No signup. Optional AI sends line-item descriptions and client name to an eligible provider, including a configured local server that may keep logs.
 
 ## Pages
 
@@ -18,7 +18,7 @@
 - [Print to PDF](https://oriz.in/apps/invoice/): scoped print stylesheet renders a clean receipt-paper document via the browser's Save-as-PDF.
 - [Export / import JSON](https://oriz.in/apps/invoice/): download the invoice as JSON, re-import to continue later.
 - [Autosave](https://oriz.in/apps/invoice/): every edit persists to localStorage on your device.
-- [Optional AI draft](https://oriz.in/apps/invoice/): draft payment-terms/scope or suggest line wording via @chirag127/oz-ai (g4f multi-provider, no key); degrades gracefully when offline.
+- [Optional AI draft](https://oriz.in/apps/invoice/): draft payment terms/scope or suggest line wording using @chirag127/oriz-ai with its no-log privacy floor. The prompt includes line-item descriptions and client name. It can use an on-device model, a configured local server, or a provider marked nonlogging; a local server may keep logs. The editor works without AI.
 
 ## About
 

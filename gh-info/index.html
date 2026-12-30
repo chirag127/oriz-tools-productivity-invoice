@@ -6,7 +6,7 @@
     <title>About oriz Invoice — free GST invoice generator</title>
     <meta
       name="description"
-      content="About oriz Invoice: a free, 100% in-browser GST invoice generator. Line items, tax (CGST/SGST or IGST), multi-currency, print to PDF. No upload, no signup."
+      content="About oriz Invoice: a free GST invoice generator with local editing and export. Line items, tax (CGST/SGST or IGST), multi-currency, print to PDF. No signup."
     />
     <link rel="canonical" href="https://chirag127.github.io/oriz-invoice/" />
   <link rel="stylesheet" href="./oriz-design.css" />
@@ -15,7 +15,7 @@
     const applyTheme = () => {
       let choice;
       try { choice = localStorage.getItem('theme'); } catch {}
-      const dark = choice === 'dark' || (choice !== 'light' && theme.matches);
+      const dark = choice === 'dark' || (choice === 'system' && theme.matches);
       document.documentElement.classList.toggle('dark', dark);
       document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
     };
@@ -89,11 +89,9 @@
 
       <h2>Tech</h2>
       <p class="tech">
-        Client-only <strong>Astro</strong> + React 19 islands + Tailwind v4.
-        Optional AI via <code>@chirag127/oz-ai</code> (g4f, keyless).
-        <strong>PWA-installable</strong> and <strong>100% in-browser</strong> —
-        no upload, no signup, no server. Invoice data stays in your browser's
-        localStorage.
+        <strong>Astro</strong> + React 19 islands + Tailwind v4. Editing and export run locally, with no signup.
+        Optional AI via <code>@chirag127/oriz-ai</code> sends line-item descriptions and the client name to an eligible provider, including a configured local server that may keep logs.
+        <strong>PWA-installable</strong>.
       </p>
 
       <footer>

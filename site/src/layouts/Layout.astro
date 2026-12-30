@@ -13,7 +13,7 @@ const base = import.meta.env.BASE_URL
 const appUrl = new URL(base, Astro.site ?? 'https://oriz.in').href
 const {
   title = 'oriz Invoice: free GST invoice generator, no signup',
-  description = 'Free online GST invoice generator: line items, auto totals + CGST/SGST/IGST, any currency, your logo, print to PDF. 100% in your browser, no signup.',
+  description = 'Free online GST invoice generator: line items, auto totals + CGST/SGST/IGST, any currency, your logo, print to PDF. Local editing and export, no signup.',
 } = Astro.props
 const ogImage = new URL(`${base}screenshots/desktop.png`, Astro.site ?? 'https://oriz.in').href
 const jsonLd = [
@@ -32,7 +32,7 @@ const jsonLd = [
       'Auto totals + amount in words',
       'Logo upload',
       'Print to PDF',
-      '100% client-side, no signup',
+      'Local editing and export, no signup',
     ],
   },
 ]
@@ -52,5 +52,5 @@ const nav = [{ label: 'Invoice', href: base }]
   </Fragment>
   <Header slot="header" name="Oriz Invoice" homeHref={base} nav={nav} />
   <slot />
-  <Footer slot="footer" name="Oriz Invoice" blurb="Free GST invoice generator. Runs in your browser." sectionTitle="Invoice" links={nav} toolsTitle="Source" tools={[{ label: 'GitHub', href: 'https://github.com/chirag127/oriz-invoice' }]} home={{ label: 'Oriz home', href: 'https://oriz.in/' }} legal={[{ label: 'Privacy policy', href: '/legal/privacy/' }, { label: 'Terms of use', href: '/legal/terms/' }, { label: 'Cookies', href: '/legal/cookies/' }]} license="MIT" sourceHref="https://github.com/chirag127" copyright={`© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under `} credit="100% client-side, no upload, no signup." />
+  <Footer slot="footer" name="Oriz Invoice" blurb="Free GST invoice generator. Runs in your browser." sectionTitle="Invoice" links={nav} toolsTitle="Source" tools={[{ label: 'GitHub', href: 'https://github.com/chirag127/oriz-invoice' }]} home={{ label: 'Oriz home', href: 'https://oriz.in/' }} legal={[{ label: 'Privacy policy', href: '/legal/privacy/' }, { label: 'Terms of use', href: '/legal/terms/' }, { label: 'Cookies', href: '/legal/cookies/' }, { label: 'Third-party notices', href: `${base}THIRD_PARTY_NOTICES.txt` }]} license="MIT" sourceHref="https://github.com/chirag127" copyright={`© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under `} credit="Local editing and export, no signup." />
 </Base>

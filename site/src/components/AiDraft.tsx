@@ -59,10 +59,10 @@ export default function AiDraft({ context, onAccept }: Props) {
           <Badge variant="outline" className="tracking-wider uppercase">
             AI draft
           </Badge>
-          <Button type="button" variant="outline" size="sm" onClick={() => run('terms')} disabled={busy}>
+          <Button type="button" variant="outline" size="sm" onClick={() => run('terms')} disabled={busy} aria-describedby="invoice-ai-privacy">
             Draft terms / scope
           </Button>
-          <Button type="button" variant="outline" size="sm" onClick={() => run('item')} disabled={busy}>
+          <Button type="button" variant="outline" size="sm" onClick={() => run('item')} disabled={busy} aria-describedby="invoice-ai-privacy">
             Suggest line wording
           </Button>
           {busy && (
@@ -71,6 +71,7 @@ export default function AiDraft({ context, onAccept }: Props) {
             </span>
           )}
         </div>
+        <p id="invoice-ai-privacy" className="mt-2 text-sm text-muted-foreground">Optional AI sends your line-item descriptions and client name in a prompt to an eligible AI provider. This may be an on-device model, a configured local server, or a provider marked nonlogging; a local server may keep logs. The rest of the invoice is not sent by this action.</p>
         {err && (
           <Alert variant="destructive">
             <AlertDescription>{err}</AlertDescription>

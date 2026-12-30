@@ -1,0 +1,43 @@
+{
+  "slug": "invoice",
+  "rows": [
+    {
+      "value": null,
+      "dark": false,
+      "writes": 0,
+      "h1": "Free GST invoice generator"
+    },
+    {
+      "value": "invalid",
+      "dark": false,
+      "writes": 0,
+      "h1": "Free GST invoice generator"
+    },
+    {
+      "value": "light",
+      "dark": false,
+      "writes": 0,
+      "h1": "Free GST invoice generator"
+    },
+    {
+      "value": "dark",
+      "dark": true,
+      "writes": 0,
+      "h1": "Free GST invoice generator"
+    },
+    {
+      "value": "system",
+      "dark": true,
+      "writes": 0,
+      "h1": "Free GST invoice generator"
+    },
+    {
+      "value": "blocked",
+      "dark": false,
+      "writes": 0,
+      "h1": "Free GST invoice generator"
+    }
+  ],
+  "files": 26,
+  "tree_sha256": "d1292b4a1f12e63788ef6191f12f074570adcf8922eadcaffe48eec89fd1b8ef"
+}

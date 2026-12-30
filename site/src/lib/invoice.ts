@@ -36,6 +36,28 @@ export interface InvoiceDoc {
   meta: InvoiceMeta
 }
 
+/** Accept empty logos or canonical base64 raster data with a matching image signature. */
+export function isValidLogo(logo: string): boolean {
+  if (logo === '') return true
+  const match = /^data:image\/(png|jpeg|gif|webp|bmp|avif);base64,([A-Za-z0-9+/]+={0,2})(?![\s\S])/.exec(logo)
+  if (!match) return false
+  const [, type, data] = match
+  if (data.length % 4 !== 0 ||
+      (data.endsWith('==') && !/[AQgw]==$/.test(data)) ||
+      (!data.endsWith('==') && data.endsWith('=') && !/[AEIMQUYcgkosw048]=$/.test(data))) return false
+  const byteLength = data.length / 4 * 3 - (data.endsWith('==') ? 2 : data.endsWith('=') ? 1 : 0)
+  const header = atob(data.slice(0, 32))
+  switch (type) {
+    case 'png': return byteLength >= 33 && header.startsWith('\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR')
+    case 'jpeg': return byteLength >= 4 && header.startsWith('\xff\xd8\xff')
+    case 'gif': return byteLength >= 14 && (header.startsWith('GIF87a') || header.startsWith('GIF89a'))
+    case 'webp': return byteLength >= 20 && header.startsWith('RIFF') && header.slice(8, 12) === 'WEBP'
+    case 'bmp': return byteLength >= 26 && header.startsWith('BM')
+    case 'avif': return byteLength >= 16 && header.slice(4, 8) === 'ftyp' && /^(avif|avis|mif1|msf1)$/.test(header.slice(8, 12))
+    default: return false
+  }
+}
+
 /** Accept only complete invoice documents; never install arbitrary JSON as editor state. */
 export function parseInvoiceDoc(raw: string): InvoiceDoc {
   const value: unknown = JSON.parse(raw)
@@ -46,6 +68,7 @@ export function parseInvoiceDoc(raw: string): InvoiceDoc {
   if (!record(value) || !party(value.from) || !party(value.to) || !Array.isArray(value.items) ||
       !value.items.every((item) => record(item) && strings(item, ['id', 'description']) && finite(item, ['qty', 'rate', 'taxPct'])) ||
       !record(value.meta) || !strings(value.meta, ['number', 'date', 'dueDate', 'currency', 'notes', 'terms', 'logo']) ||
+      !isValidLogo(value.meta.logo as string) ||
       !finite(value.meta, ['discountPct', 'shipping']) || !['none', 'intra', 'inter'].includes(value.meta.gstMode as string)) {
     throw new Error('Not a valid invoice JSON file.')
   }
