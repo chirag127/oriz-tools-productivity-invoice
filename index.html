@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" class="oriz-static">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About oriz Invoice — free GST invoice generator</title>
+    <meta
+      name="description"
+      content="About oriz Invoice: a free GST invoice generator with local editing and export. Line items, tax (CGST/SGST or IGST), multi-currency, print to PDF. No signup."
+    />
+    <link rel="canonical" href="https://chirag127.github.io/oriz-invoice/" />
+  <link rel="stylesheet" href="./oriz-design.css" />
+  <script>
+    const theme = matchMedia('(prefers-color-scheme: dark)');
+    const applyTheme = () => {
+      let choice;
+      try { choice = localStorage.getItem('theme'); } catch {}
+      const dark = choice === 'dark' || (choice === 'system' && theme.matches);
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    };
+    applyTheme();
+    theme.addEventListener('change', applyTheme);
+    addEventListener('storage', (event) => {
+      if (event.key === 'theme' || event.key === null) applyTheme();
+    });
+  </script>
+  <style>
+    .oriz-static .oriz-page { max-width: 52rem; padding-block: clamp(2rem, 6vw, 4rem); }
+    h1 { margin-block: 1rem; }
+    h2 { margin-block: 2rem .75rem; }
+    a { color: var(--primary); }
+    .badge, .tag, .kicker { color: var(--muted-foreground); font-size: .875rem; letter-spacing: .06em; text-transform: uppercase; }
+    .lede, .lead, .tagline, .tech, .muted, .note, .sub { color: var(--muted-foreground); }
+    .grad, .mono, .dot, h1 .a { color: var(--primary); }
+    .cta, .cta-row, .links { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.5rem 2rem; }
+    .btn, .cta > a, .links > a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .6rem 1rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--card); color: var(--card-foreground); font-size: 1rem; font-weight: 600; }
+    .btn:hover, .cta > a:hover, .links > a:hover { background: var(--muted); }
+    .btn.primary, .btn.btn--primary, .cta > .primary, .links > .primary, :is(.btn.primary, .btn.btn--primary, .cta > .primary, .links > .primary):hover { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+    .oriz-card, section { margin-block: 1.5rem; }
+    .oriz-grid .oriz-card { margin: 0; }
+    .oriz-card > b { display: block; }
+    .oriz-card > span { color: var(--muted-foreground); }
+    code { background: var(--muted); border-radius: var(--radius-sm); padding: .1rem .35rem; font-size: .9em; }
+    li { margin-block: .35rem; }
+    footer { margin-top: 2.5rem; font-size: 1rem; }
+  </style>
+  </head>
+  <body>
+  <a class="oriz-skip" href="#main">Skip to content</a>
+    <main id="main" tabindex="-1" class="oriz-page oriz-reading">
+      <span class="badge">About this project</span>
+      <h1>oriz Invoice</h1>
+      <p class="tagline">
+        Invoice generator — line items, tax, INR/GST, print → PDF. Free, in your browser.
+      </p>
+
+      <div class="cta">
+        <a class="btn btn--primary" href="https://oriz.in/apps/invoice/">Open the live app →</a>
+        <a class="btn" href="https://github.com/chirag127/oriz-invoice">Source on GitHub</a>
+        <a class="btn" href="https://oriz.in/apps/invoice/llms.txt">llms.txt</a>
+      </div>
+
+      <p class="note">
+        This is the project info page. The actual tool lives at
+        <a href="https://oriz.in/apps/invoice/">oriz.in/apps/invoice/</a> — this page just
+        explains what it is.
+      </p>
+
+      <h2>What it is</h2>
+      <p>
+        A free invoice generator for freelancers and small businesses, tuned for
+        Indian GST but usable for any currency. Add line items with live totals,
+        apply GST-aware tax, pick a currency, add your logo, and print a clean PDF —
+        all without an account.
+      </p>
+
+      <h2>Key features</h2>
+      <ul>
+        <li>Line items with description, qty, rate, per-line tax %, live amount</li>
+        <li>Auto totals — subtotal, discount, tax, shipping, grand total</li>
+        <li>GST modes — No tax · CGST+SGST (intra-state) · IGST (inter-state), with tax breakup</li>
+        <li>9 currencies — INR, USD, EUR, GBP, AED, AUD, CAD, SGD, JPY (locale-correct)</li>
+        <li>Grand total in words — INR lakh/crore scale, western scale for others</li>
+        <li>Your logo, business + client details incl. GSTIN</li>
+        <li>Print → PDF, plus export / import invoice as JSON</li>
+        <li>Autosaves to your browser; optional AI to draft terms / line wording</li>
+      </ul>
+
+      <h2>Tech</h2>
+      <p class="tech">
+        <strong>Astro</strong> + React 19 islands + Tailwind v4. Editing and export run locally, with no signup.
+        Optional AI via <code>@chirag127/oriz-ai</code> sends line-item descriptions and the client name to an eligible provider, including a configured local server that may keep logs.
+        <strong>PWA-installable</strong>.
+      </p>
+
+      <footer>
+        Live app: <a href="https://oriz.in/apps/invoice/">oriz.in/apps/invoice/</a> ·
+        Source: <a href="https://github.com/chirag127/oriz-invoice">github.com/chirag127/oriz-invoice</a> ·
+        MIT © 2026 Chirag Singhal
+      </footer>
+    </main>
+  </body>
+</html>
